@@ -54,7 +54,7 @@ SERVICES = [
       tag="Fire safety & efficiency", price="Flat $100 for most homes", timing="Under an hour",
       blurb="We brush and clear the full vent line from the dryer inlet to the exterior hood, so your dryer runs cooler, faster and safer.",
       title="Dryer Vent Cleaning Eagle & Boise ID, Flat $100 | Dry Creek",
-      desc="Flat $100 dryer vent cleaning in Eagle, Boise, Meridian and the Treasure Valley. Full vent line cleaned in under an hour, with before and after photos. Call (208) 985-5394.",
+      desc="Flat $100 dryer vent cleaning in Eagle, Boise and Meridian. Full vent line cleaned in under an hour, with before and after photos. Call (208) 985-5394.",
       h1="Dryer vent cleaning for a flat <em>$100</em>",
       lede="Lint buildup inside a dryer vent is a leading cause of house fires, and a blocked vent means longer dry times and higher energy bills. We clear the entire vent line, not just the part a vacuum can reach.",
       body=["Most homes are finished in under an hour. You see the before and after for yourself, and your dryer goes back to drying a load in a single cycle.",
@@ -72,7 +72,7 @@ SERVICES = [
       tag="Yard & outdoor", price="Free quote, priced by the job", timing="One-time or recurring",
       blurb="Mowing, edging, mulch, bed maintenance, brush removal, retaining walls and seasonal cleanups, as a one-time job or on a schedule.",
       title="Landscaping & Yard Work in Eagle & Boise, ID | Dry Creek",
-      desc="Landscaping, yard cleanups, mowing, mulch and small hardscape projects in Eagle, Boise, Meridian and the Treasure Valley. Free quotes priced by the job. Call (208) 985-5394.",
+      desc="Landscaping, yard cleanups, mowing, mulch and small hardscape projects in Eagle, Boise and Meridian. Free quotes by the job. Call (208) 985-5394.",
       h1="Landscaping and yard work, <em>done right</em>",
       lede="From spring cleanups to regular maintenance and small hardscape projects, we handle the outdoor work you do not have time for. Book a one-time job or a recurring service.",
       body=["Idaho yards change fast with the seasons. We knock down spring overgrowth, keep the lawn sharp through summer, and clear leaves and brush before the first frost.",
@@ -89,7 +89,7 @@ SERVICES = [
       tag="Hauling & cleanouts", price="Free quote, priced by load", timing="Same or next-day pickup",
       blurb="Single items to full truckloads. Garage, basement and estate cleanouts where we do all of the lifting and loading.",
       title="Junk Removal in Eagle & Boise, ID | Dry Creek Services",
-      desc="Junk removal and cleanouts in Eagle, Boise, Meridian and the Treasure Valley. Furniture, appliances, yard debris and construction junk. Same or next-day pickup. Call (208) 985-5394.",
+      desc="Junk removal in Eagle, Boise and Meridian. Furniture, appliances, yard debris and construction junk. Same or next-day pickup. Call (208) 985-5394.",
       h1="Junk removal, <em>same or next day</em>",
       lede="Garage, basement or estate full of stuff you want gone? We load and haul everything, from single items to full truckloads. You point, we lift.",
       body=["Same or next-day pickup is available across the Treasure Valley, which makes it a good fit for move-outs, rental turnovers and renovation debris.",
@@ -105,7 +105,7 @@ SERVICES = [
       tag="Exterior cleaning", price="Free quote, priced by surface", timing="Scheduled at your convenience",
       blurb="Green siding, stained driveways, grimy decks and fences cleaned back up, with a difference you can see from the street.",
       title="Power Washing in Eagle & Boise, Idaho | Dry Creek Services",
-      desc="Power washing for siding, driveways, walkways, decks and fences in Eagle, Boise, Meridian and the Treasure Valley. Free quotes priced by surface. Call (208) 985-5394.",
+      desc="Power washing for siding, driveways, walkways, decks and fences in Eagle, Boise and Meridian. Free quotes priced by surface. Call (208) 985-5394.",
       h1="Power washing for siding, <em>driveways and decks</em>",
       lede="Green siding, black-stained driveways, grimy decks and fences. We wash them back to clean. It is fast, thorough, and makes a difference you can see from the street.",
       body=["Power washing is one of the quickest ways to lift curb appeal before listing a home, hosting an event, or simply after a long winter.",
@@ -199,7 +199,7 @@ def head(title, desc, path, schema, robots="index, follow"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -247,7 +247,7 @@ def footer():
     <div class="foot-base"><span>© {YEAR} Dry Creek Services LLC · Eagle, Idaho</span><span>Eagle · Boise · Meridian · Star · Nampa · Caldwell</span></div>
   </div>
 </footer>
-<div class="mbar"><a class="btn btn-ghost" href="{TEL}">{ic("phone")} Call</a><a class="btn btn-primary" href="/contact/">Free quote</a></div>
+<nav class="mbar" aria-label="Quick contact"><a class="btn btn-ghost" href="{TEL}">{ic("phone")} Call</a><a class="btn btn-primary" href="/contact/">Free quote</a></nav>
 <script src="/assets/site.js?v=2" defer></script>
 </body>
 </html>
@@ -437,6 +437,7 @@ def services_index():
         "Four services, one owner-operated crew. Pick a service to see exactly what is included, what it costs, and what we ask you to tell us before we start.") + f'''
 <section class="sec sec-tight">
   <div class="wrap">
+    <h2 class="sr-only">Our four services</h2>
     {service_cards()}
   </div>
 </section>
@@ -527,7 +528,7 @@ def about():
 </section>
 ''' + cta_band()
     page("/about/", "About Dry Creek Services | Owner-Operated in Eagle, Idaho",
-         "Meet Dry Creek Services, an owner-operated home services company in Eagle, Idaho offering flat pricing, free quotes, before and after photos and a 48-hour guarantee.",
+         "Meet Dry Creek Services, an owner-operated home services company in Eagle, Idaho. Flat pricing, free quotes and a 48-hour guarantee.",
          "/about/", main, trail=trail)
 
 def service_area():
@@ -553,7 +554,7 @@ def service_area():
 </section>
 ''' + cta_band()
     page("/service-area/", "Service Area: Eagle, Boise, Meridian, Nampa | Dry Creek Services",
-         "Dry Creek Services serves Eagle, Boise, Meridian, Star, Nampa, Caldwell and the Treasure Valley with dryer vent cleaning, landscaping, junk removal and power washing.",
+         "Dry Creek Services serves Eagle, Boise, Meridian, Star, Nampa and Caldwell with dryer vent cleaning, landscaping, junk removal and power washing.",
          "/service-area/", main, trail=trail)
 
 def reviews():
