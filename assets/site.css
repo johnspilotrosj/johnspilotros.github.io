@@ -9,7 +9,7 @@
   --navy: #071a3a;
   --navy-2: #0d2752;
   --amber: #ffb01f;
-  --amber-deep: #b86e00;
+  --amber-deep: #8f5600;
   --white: #ffffff;
   --line: #d5e4f7;
   --muted: #47597a;
@@ -119,8 +119,8 @@ a { color: var(--blue-ink); }
   transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
   will-change: transform;
 }
-.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 10px 24px -10px rgba(11, 124, 255, 0.8); }
-.btn-primary:hover { background: var(--blue-ink); }
+.btn-primary { background: var(--blue-ink); color: #fff; box-shadow: 0 10px 24px -10px rgba(11, 124, 255, 0.8); }
+.btn-primary:hover { background: var(--blue-deep); }
 .btn-amber { background: var(--amber); color: var(--navy); box-shadow: 0 10px 24px -12px rgba(255, 176, 31, 0.9); }
 .btn-amber:hover { background: #ffc044; }
 .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
@@ -195,7 +195,7 @@ a { color: var(--blue-ink); }
 }
 .term-tabs button:last-child { border-right: 0; }
 .term-tabs button:hover { color: #fff; }
-.term-tabs button[aria-selected="true"] { background: var(--blue); color: #fff; }
+.term-tabs button[aria-pressed="true"] { background: var(--blue-ink); color: #fff; }
 
 .stats { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .stat {
@@ -204,7 +204,7 @@ a { color: var(--blue-ink); }
 }
 .stat b { display: block; font: 800 40px/1 var(--display); letter-spacing: -0.03em; color: var(--blue); }
 .stat b i { font-style: normal; color: var(--amber); }
-.stat span { display: block; margin-top: 8px; font: 500 13px/1.4 var(--mono); color: var(--muted); }
+.stat > span { display: block; margin-top: 8px; font: 500 13px/1.4 var(--mono); color: var(--muted); }
 
 /* ---------- marquee ---------- */
 .marquee { margin-top: 64px; background: var(--blue); color: #fff; overflow: hidden; padding: 16px 0; }
@@ -234,7 +234,7 @@ h3 { font: 700 23px/1.2 var(--display); letter-spacing: -0.015em; }
 .card p { margin-top: 10px; color: var(--muted); font-size: 16px; flex: 1; }
 .card .price { margin-top: 16px; font: 500 13px var(--mono); color: var(--navy); background: var(--sky); border-radius: 10px; padding: 9px 12px; align-self: flex-start; }
 .card .ax { margin-top: 10px; align-self: flex-start; }
-.card-num { position: absolute; right: 18px; top: 16px; font: 500 12px var(--mono); color: #9bb4d8; }
+.card-num { position: absolute; right: 18px; top: 16px; font: 500 12px var(--mono); color: var(--muted); }
 
 /* dark info band */
 .band { background: var(--navy); color: #dbe9ff; border-radius: 34px; padding: 64px; position: relative; overflow: hidden; }
@@ -248,7 +248,7 @@ h3 { font: 700 23px/1.2 var(--display); letter-spacing: -0.015em; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
 .fact { border: 1px solid #1c3a6e; border-radius: 16px; padding: 18px; background: rgba(11, 124, 255, 0.08); }
 .fact b { display: block; font: 800 34px/1 var(--display); color: var(--amber); letter-spacing: -0.02em; }
-.fact span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.4; color: #b9cdee; }
+.fact > span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.4; color: #b9cdee; }
 .src { font: 500 12px var(--mono); color: #8fb0e3; margin-top: 16px; }
 .signs { border: 1px solid #1c3a6e; border-radius: 20px; overflow: hidden; }
 .signs-title { font: 500 13px var(--mono); color: var(--amber); padding: 16px 22px; border-bottom: 1px solid #1c3a6e; background: rgba(255, 255, 255, 0.03); }
@@ -422,10 +422,10 @@ tr:last-child td, tr:last-child th { border-bottom: 0; }
 .mbar .btn { flex: 1; padding: 14px 10px; font-size: 15px; }
 
 /* ---------- motion prep (only when JS is running) ---------- */
-.js [data-reveal], .js [data-stagger] > *, .js [data-hero], .js #hero-title { opacity: 0; }
+.js [data-reveal], .js [data-stagger] > * { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-reveal], .js [data-stagger] > *, .js [data-hero], .js #hero-title { opacity: 1; }
+  .js [data-reveal], .js [data-stagger] > * { opacity: 1; }
   .term-line::after { animation: none; }
 }
 

@@ -71,7 +71,7 @@
     var select = function (i, user) {
       if (user) auto = false;
       current = i;
-      tabs.forEach(function (t, n) { t.setAttribute('aria-selected', String(n === i)); });
+      tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); });
       var key = tabs[i].getAttribute('data-art');
       if (arts[key]) scramble(artEl, arts[key], 700);
       scramble(lineEl, '> ' + tabs[i].getAttribute('data-line'), 500);
@@ -106,7 +106,7 @@
   /* ------------------------------------------------ quote form */
   var form = $('#quote-form');
   if (form) {
-    var ENDPOINTS = ['https://formspree.io/f/mrejgagq', 'https://formspree.io/f/mbdwrdqq'];
+    var ENDPOINTS = [form.getAttribute('action')];
     var status = $('#form-status');
     var submit = $('#quote-submit');
     var label = submit.innerHTML;
@@ -190,12 +190,10 @@
       });
     })(title);
     var words = $$('.w', title);
-    words.forEach(function (w) { w.style.opacity = 0; });
-    title.style.opacity = 1;
     var heroBits = $$('[data-hero]');
     var tl = A.createTimeline({ defaults: { ease: 'outExpo' } });
-    tl.add(words, { opacity: [0, 1], y: ['0.6em', 0], rotate: [4, 0], duration: 900, delay: A.stagger(55) }, 0);
-    if (heroBits.length) tl.add(heroBits, { opacity: [0, 1], y: [22, 0], duration: 800, delay: A.stagger(90) }, 250);
+    tl.add(words, { y: ['0.35em', 0], rotate: [3, 0], duration: 900, delay: A.stagger(55) }, 0);
+    if (heroBits.length) tl.add(heroBits, { y: [16, 0], duration: 800, delay: A.stagger(90) }, 250);
     var squiggle = $('#squiggle');
     if (squiggle) {
       var drawable = A.svg.createDrawable(squiggle);
