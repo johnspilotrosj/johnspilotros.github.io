@@ -186,6 +186,9 @@ def head(title, desc, path, schema, robots="index, follow"):
     ld = json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     t, d = html.escape(title), html.escape(desc)
     intro = path == "/"
+    is404 = path == "/404.html"
+    canon = "" if is404 else f'<link rel="canonical" href="{url}">\n'
+    ogurl = "" if is404 else f'<meta property="og:url" content="{url}">\n'
     gate_hash = " " + GATE_HASH if intro else ""
     intro_tags = f'<script>{GATE}</script>\n<script src="/assets/intro.js?v=3" defer></script>\n' if intro else ""
     return f'''<!DOCTYPE html>
@@ -195,8 +198,7 @@ def head(title, desc, path, schema, robots="index, follow"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<link rel="canonical" href="{url}">
-<meta name="robots" content="{robots}">
+{canon}<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#071a3a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{gate_hash}; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io; form-action https://formspree.io; frame-src https://www.google.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -207,8 +209,7 @@ def head(title, desc, path, schema, robots="index, follow"):
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og.jpg">
+{ogurl}<meta property="og:image" content="{SITE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dry Creek Services, Eagle, Idaho, with a dryer vent before and after cleaning">
@@ -261,7 +262,7 @@ def footer():
         <a class="foot-rating" href="{GOOGLE}" target="_blank" rel="noopener">{stars("Rated 5.0 out of 5 on Google")}<span>{RATING} on Google · {RCOUNT} reviews</span></a>
       </div>
       <div><h2>Services</h2><ul>{svc}<li><a href="/services/">Compare all services</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/service-area/">Service area</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of service</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/service-area/">Service area</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
       <div><h2>Contact</h2><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="{TEL2}">{PHONE2}</a></li><li>Mon–Sat, 7 AM – 6 PM</li><li><a href="/contact/">Request a quote</a></li></ul></div>
     </div>
     <div class="foot-base"><span>© {YEAR} Dry Creek Services LLC · Eagle, Idaho</span><span>Eagle · Boise · Meridian · Star · Nampa · Caldwell</span></div>
@@ -641,7 +642,7 @@ def contact():
       <div class="hp" aria-hidden="true"><label for="gotcha">Leave this empty</label><input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-primary" type="submit" id="quote-submit">Send request {ic("arrow")}</button>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-      <p class="fine">Your information is used only to respond to your request and is never sold or shared. By submitting you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
+      <p class="fine">Your information is used only to respond to your request and is never sold or shared. By submitting you agree to our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>.</p>
     </form>
     <aside class="aside" aria-label="Contact details">
       <dl>
@@ -691,7 +692,7 @@ def redirect(path, to):
 ''')
 
 def sitemap():
-    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/about/", "/service-area/", "/reviews/", "/faq/", "/contact/", "/privacy.html", "/terms.html"]
+    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/about/", "/service-area/", "/reviews/", "/faq/", "/contact/", "/privacy/", "/terms/"]
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
@@ -700,9 +701,10 @@ if __name__ == "__main__":
     home(); services_index()
     for s in SERVICES: service_page(s)
     about(); service_area(); reviews(); faq(); contact()
-    legal("/privacy.html", "Privacy Policy", os.path.join(B, "privacy_body.html"), "How Dry Creek Services in Eagle, Idaho collects, uses and protects the contact details you share when you request a home services quote.")
-    legal("/terms.html", "Terms of Service", os.path.join(B, "terms_body.html"), "Terms for quotes, pricing, the satisfaction guarantee and each home service provided by Dry Creek Services in Eagle and the Treasure Valley, Idaho.")
+    legal("/privacy/", "Privacy Policy", os.path.join(B, "privacy_body.html"), "How Dry Creek Services in Eagle, Idaho collects, uses and protects the contact details you share when you request a home services quote.")
+    legal("/terms/", "Terms of Service", os.path.join(B, "terms_body.html"), "Terms for quotes, pricing, the satisfaction guarantee and each home service provided by Dry Creek Services in Eagle and the Treasure Valley, Idaho.")
     notfound()
     redirect("/services.html", "/services/"); redirect("/contact.html", "/contact/")
+    redirect("/privacy.html", "/privacy/"); redirect("/terms.html", "/terms/")
     sitemap()
     print("built")
