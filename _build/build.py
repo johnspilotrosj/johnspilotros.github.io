@@ -11,6 +11,7 @@ PHONE2 = "(215) 859-3267"
 TEL2 = "tel:+12158593267"
 GOOGLE = "https://www.google.com/search?kgmid=/g/11zbmskjv6"
 FORM = "https://formspree.io/f/mrejgagq"
+REVIEW = "https://g.page/r/CRPlzcYvb6BmEBM/review"  # Google review form; /review/ redirects here
 RATING, RCOUNT = "5.0", 9
 YEAR = 2026
 LASTMOD = "2026-12-15"
@@ -764,8 +765,7 @@ def redirect(path, to):
 <title>Redirecting | Dry Creek Services</title>
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url={to}">
-<link rel="canonical" href="{SITE}{to}">
-</head>
+{"" if to.startswith("http") else f'<link rel="canonical" href="{SITE}{to}">' + chr(10)}</head>
 <body><p><a href="{to}">Continue</a></p></body>
 </html>
 ''')
@@ -785,5 +785,6 @@ if __name__ == "__main__":
     notfound()
     redirect("/services.html", "/services/"); redirect("/contact.html", "/contact/")
     redirect("/privacy.html", "/privacy/"); redirect("/terms.html", "/terms/")
+    redirect("/review/", REVIEW)  # short link for texts, receipts and QR codes
     sitemap()
     print("built")
