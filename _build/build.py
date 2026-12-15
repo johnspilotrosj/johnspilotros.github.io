@@ -53,7 +53,7 @@ SERVICES = [
  dict(slug="dryer-vent-cleaning", name="Dryer Vent Cleaning", short="Dryer vents", icon="vent",
       tag="Fire safety & efficiency", price="Flat $100 for most homes", timing="Under an hour",
       blurb="We brush and clear the full vent line from the dryer inlet to the exterior hood, so your dryer runs cooler, faster and safer.",
-      title="Dryer Vent Cleaning in Eagle & Boise, Idaho | Flat $100 | Dry Creek Services",
+      title="Dryer Vent Cleaning Eagle & Boise ID, Flat $100 | Dry Creek",
       desc="Flat $100 dryer vent cleaning in Eagle, Boise, Meridian and the Treasure Valley. Full vent line cleaned in under an hour, with before and after photos. Call (208) 985-5394.",
       h1="Dryer vent cleaning for a flat <em>$100</em>",
       lede="Lint buildup inside a dryer vent is a leading cause of house fires, and a blocked vent means longer dry times and higher energy bills. We clear the entire vent line, not just the part a vacuum can reach.",
@@ -71,7 +71,7 @@ SERVICES = [
  dict(slug="landscaping", name="Landscaping & Yard Work", short="Landscaping", icon="leaf",
       tag="Yard & outdoor", price="Free quote, priced by the job", timing="One-time or recurring",
       blurb="Mowing, edging, mulch, bed maintenance, brush removal, retaining walls and seasonal cleanups, as a one-time job or on a schedule.",
-      title="Landscaping & Yard Work in Eagle & Boise, Idaho | Dry Creek Services",
+      title="Landscaping & Yard Work in Eagle & Boise, ID | Dry Creek",
       desc="Landscaping, yard cleanups, mowing, mulch and small hardscape projects in Eagle, Boise, Meridian and the Treasure Valley. Free quotes priced by the job. Call (208) 985-5394.",
       h1="Landscaping and yard work, <em>done right</em>",
       lede="From spring cleanups to regular maintenance and small hardscape projects, we handle the outdoor work you do not have time for. Book a one-time job or a recurring service.",
@@ -88,7 +88,7 @@ SERVICES = [
  dict(slug="junk-removal", name="Junk Removal", short="Junk removal", icon="truck",
       tag="Hauling & cleanouts", price="Free quote, priced by load", timing="Same or next-day pickup",
       blurb="Single items to full truckloads. Garage, basement and estate cleanouts where we do all of the lifting and loading.",
-      title="Junk Removal in Eagle & Boise, Idaho | Same or Next-Day | Dry Creek Services",
+      title="Junk Removal in Eagle & Boise, ID | Dry Creek Services",
       desc="Junk removal and cleanouts in Eagle, Boise, Meridian and the Treasure Valley. Furniture, appliances, yard debris and construction junk. Same or next-day pickup. Call (208) 985-5394.",
       h1="Junk removal, <em>same or next day</em>",
       lede="Garage, basement or estate full of stuff you want gone? We load and haul everything, from single items to full truckloads. You point, we lift.",
@@ -584,7 +584,7 @@ def faq():
   <div class="wrap narrow">{sections}</div>
 </section>
 ''' + cta_band("Still have a question?", "Call, or send the form, and the owner will get back to you the same day.", "Ask a question")
-    page("/faq/", "FAQ | Dryer Vent Cleaning, Junk Removal & More | Dry Creek Services",
+    page("/faq/", "Frequently Asked Questions | Dry Creek Services",
          "Answers about pricing, timing, service area and what to expect from Dry Creek Services in Eagle, Idaho. Dryer vent cleaning is a flat $100 for most homes.",
          "/faq/", main, [faq_schema(allfaqs)], trail)
 
