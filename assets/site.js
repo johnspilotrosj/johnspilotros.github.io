@@ -47,6 +47,10 @@
     var sel = $('#service');
     var want = new URLSearchParams(location.search).get('service');
     if (want && sel) $$('option', sel).forEach(function (o) { if (o.getAttribute('data-slug') === want) sel.value = o.value; });
+    /* ?from=doorhanger (QR codes, ads, outreach links) preselects how they heard about us */
+    var src = $('#source');
+    var from = new URLSearchParams(location.search).get('from');
+    if (from && src) $$('option', src).forEach(function (o) { if (o.getAttribute('data-key') === from) src.value = o.value; });
     var status = $('#form-status');
     var submit = $('#quote-submit');
     var label = submit.innerHTML;

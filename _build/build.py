@@ -13,7 +13,7 @@ GOOGLE = "https://www.google.com/search?kgmid=/g/11zbmskjv6"
 FORM = "https://formspree.io/f/mrejgagq"
 RATING, RCOUNT = "5.0", 9
 YEAR = 2026
-LASTMOD = "2026-12-14"
+LASTMOD = "2026-12-15"
 
 # ---------------------------------------------------------------- icons (Lucide, ISC license)
 I = {
@@ -134,6 +134,12 @@ FAQ_GENERAL = [
  ("What if I am not satisfied with the work?", "Contact us within 48 hours of completion and we will return to correct the issue at no additional charge. The guarantee covers the labor we performed."),
  ("What are your hours and how fast do you respond?", "We work Monday through Saturday, 7 AM to 6 PM, and respond to quote requests the same day. If you need to reschedule, we ask for 24 hours notice."),
 ]
+
+# How the customer found us. The key lets a link preselect it, e.g. /contact/?from=doorhanger on a door hanger QR code.
+SOURCES = [("google", "Google search or Maps"), ("nextdoor", "Nextdoor"), ("facebook", "Facebook"), ("instagram", "Instagram"),
+           ("doorhanger", "Door hanger or flyer"), ("nearby", "Saw us working nearby"), ("referral", "Friend or neighbor"),
+           ("agent", "Real estate agent or property manager"), ("inspector", "Home inspector"), ("repeat", "I have used you before"),
+           ("other", "Other")]
 
 TOWNS = [("Eagle", "Home base", "Ada County"), ("Boise", "", "Ada County"), ("Meridian", "", "Ada County"),
          ("Star", "", "Ada County"), ("Nampa", "", "Canyon County"), ("Caldwell", "", "Canyon County")]
@@ -262,14 +268,14 @@ def footer():
         <a class="foot-rating" href="{GOOGLE}" target="_blank" rel="noopener">{stars("Rated 5.0 out of 5 on Google")}<span>{RATING} on Google · {RCOUNT} reviews</span></a>
       </div>
       <div><h2>Services</h2><ul>{svc}<li><a href="/services/">Compare all services</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/service-area/">Service area</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/service-area/">Service area</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/for-agents/">For agents &amp; property managers</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
       <div><h2>Contact</h2><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="{TEL2}">{PHONE2}</a></li><li>Mon–Sat, 7 AM – 6 PM</li><li><a href="/contact/">Request a quote</a></li></ul></div>
     </div>
     <div class="foot-base"><span>© {YEAR} Dry Creek Services LLC · Eagle, Idaho</span><span>Eagle · Boise · Meridian · Star · Nampa · Caldwell</span></div>
   </div>
 </footer>
 <nav class="mbar" aria-label="Quick contact"><a class="btn btn-ghost" href="{TEL}">{ic("phone")} Call</a><a class="btn btn-primary" href="/contact/">Free quote</a></nav>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
 '''
@@ -293,12 +299,12 @@ def page_head(trail, h1, lede, extra=""):
 
 def eyebrow(t): return f'<p class="eyebrow">{t}</p>'
 
-def cta_band(title="Ready for a safer dryer and a cleaner home?", text="Tell us about the job and get a free, flat-price quote today. Most requests hear back within hours.", btn="Get my free quote"):
+def cta_band(title="Ready for a safer dryer and a cleaner home?", text="Tell us about the job and get a free, flat-price quote today. Most requests hear back within hours.", btn="Get my free quote", href="/contact/"):
     return f'''<section class="sec sec-tight">
   <div class="wrap">
     <div class="cta reveal">
       <div><h2>{title}</h2><p>{text}</p></div>
-      <div class="cta-actions"><a class="btn btn-amber" href="/contact/">{btn} {ic("arrow")}</a><a class="btn btn-outline-light" href="{TEL}">{ic("phone")} {PHONE}</a></div>
+      <div class="cta-actions"><a class="btn btn-amber" href="{href}">{btn} {ic("arrow")}</a><a class="btn btn-outline-light" href="{TEL}">{ic("phone")} {PHONE}</a></div>
     </div>
   </div>
 </section>
@@ -339,8 +345,8 @@ STEPS = [("Request a quote", "Fill out the short form or call us. Tell us what y
          ("Get a flat price", "You get a firm number before we start. If the site differs from what was described, we tell you before touching anything."),
          ("We show up", "On time, with all of our own equipment. There is nothing you need to prep on your end."),
          ("Job done", "We clean up after ourselves and send you before and after photos of the finished work.")]
-def steps():
-    return '<ol class="steps">' + "".join(f'<li class="step reveal"><span class="step-n">{i+1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS)) + '</ol>'
+def steps(items=STEPS):
+    return '<ol class="steps">' + "".join(f'<li class="step reveal"><span class="step-n">{i+1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items)) + '</ol>'
 
 WHY = [("tag", "Flat, upfront pricing", "You get a price before we touch anything, quoted from the details you give us and priced by the job instead of by the hour."),
        ("camera", "Before & after photos", "We document every job so you can see exactly what was cleaned, hauled or trimmed and what it looked like before."),
@@ -476,6 +482,7 @@ def services_index():
   <div class="wrap">
     <div class="sec-head solo">{eyebrow("At a glance")}<h2>Compare our services <em>side by side</em></h2></div>
     <div class="table-wrap reveal"><table class="compare"><thead><tr><th scope="col">Service</th><th scope="col">Pricing</th><th scope="col">Typical timing</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <p class="center"><a class="text-link" href="/for-agents/">Real estate agent or property manager? See listing prep and rental turnovers {ic("arrow")}</a></p>
   </div>
 </section>
 <section class="sec">
@@ -622,7 +629,8 @@ def faq():
 
 def contact():
     trail = [("/", "Home"), ("/contact/", "Contact")]
-    opts = "".join(f'<option value="{s["name"]}" data-slug="{s["slug"]}">{s["name"]}</option>' for s in SERVICES) + '<option value="Not sure, need advice">Not sure, need advice</option>'
+    opts = "".join(f'<option value="{s["name"]}" data-slug="{s["slug"]}">{s["name"]}</option>' for s in SERVICES) + '<option value="Listing prep or rental turnover" data-slug="for-agents">Listing prep or rental turnover</option><option value="Not sure, need advice">Not sure, need advice</option>'
+    srcs = '<option value="">Choose one (optional)</option>' + "".join(f'<option value="{n}" data-key="{k}">{n}</option>' for k, n in SOURCES)
     main = page_head(trail, "Request a free quote from <em>Dry Creek Services</em>",
         "Tell us what you need and where. We reply <strong>the same day with a flat price</strong>, and nothing is scheduled until you approve it.") + f'''
 <section class="sec sec-tight" id="quote">
@@ -639,6 +647,7 @@ def contact():
       </div>
       <div class="field"><label for="service">Service needed</label><select id="service" name="service">{opts}</select></div>
       <div class="field"><label for="message">Address and job details</label><textarea id="message" name="message" maxlength="3000" placeholder="Your address and any details about the job"></textarea></div>
+      <div class="field"><label for="source">How did you hear about us?</label><select id="source" name="heard_about_us">{srcs}</select></div>
       <div class="hp" aria-hidden="true"><label for="gotcha">Leave this empty</label><input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-primary" type="submit" id="quote-submit">Send request {ic("arrow")}</button>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -664,6 +673,76 @@ def contact():
     page("/contact/", "Free Quote & Contact | Dry Creek Services, Eagle, Idaho",
          "Request a free, flat-price quote from Dry Creek Services in Eagle, Idaho. Same-day response, Monday to Saturday, 7 AM to 6 PM. Call (208) 985-5394.",
          "/contact/", main, trail=trail)
+
+AGENT_FAQS = [
+ ("Can you bundle several services into one quote?", "Yes. Tell us everything the property needs and you get one flat price for the whole job before any work starts."),
+ ("How fast can you get a property ready?", "Junk pickup is usually available the same or next day across the Treasure Valley. Tell us your listing, showing or move-in date when you request a quote and we will confirm what fits before you commit."),
+ ("Do I need to be at the property?", "Not always. Tell us how we get access and point out anything that stays. For power washing we also need an outdoor water spigot."),
+ ("Is the dryer vent cleaning an inspection?", "No. We clean the vent line and document it with before and after photos. It is not a fire safety inspection or code certification."),
+ ("Which areas do you cover?", "Eagle, Boise, Meridian, Star, Nampa, Caldwell and nearby communities across Ada and Canyon County."),
+]
+AGENT_STEPS = [("Send the address and date", "Tell us the property, what it needs and the date that matters: listing photos, a showing, closing or move-in."),
+               ("Get one flat quote", "One price for everything on the list, before we start. If the property differs from what was described, you hear about it first."),
+               ("Tell us how to get in", "Meet us there or let us know how we get access, and point out anything that stays with the property."),
+               ("Photos when it is done", "We send before and after photos of the finished work, ready to forward to the seller, owner or tenant.")]
+
+def agents():
+    trail = [("/", "Home"), ("/for-agents/", "For agents &amp; property managers")]
+    q = "/contact/?service=for-agents"
+    vent = SERVICES[0]
+    extra = (f'<div class="hero-cta"><a class="btn btn-primary" href="{q}">Request a property quote {ic("arrow")}</a><a class="btn btn-ghost" href="{TEL}">{ic("phone")} Call {PHONE}</a></div>'
+             f'<ul class="pills"><li>{ic("tag")}One flat quote per property</li><li>{ic("clock")}Same or next-day junk pickup</li><li>{ic("camera")}Before and after photos</li></ul>')
+    covers = [("truck", "Junk haul-out", "Leftover furniture, appliances, and garage or basement contents, loaded and hauled away."),
+              ("leaf", "Yard reset", "Mowing, edging, overgrowth cut back, beds mulched and the debris hauled off."),
+              ("drops", "Power washing", "Driveway, walkways, siding, decks and fences, for a front that photographs clean."),
+              ("vent", "Dryer vent cleaning", "The full vent line cleared in under an hour, a flat $100 for most homes.")]
+    cover_list = "".join(f'<li>{ic(i)}<span><b>{t}.</b> {d}</span></li>' for i, t, d in covers)
+    who = why_grid([("camera", "Listing agents", "Get a home photo-ready before it goes live. We clear out leftover furniture, cut back the yard and wash the driveway and siding so the photos show the house, not the mess."),
+                    ("truck", "Property managers &amp; landlords", "Turn a unit around between tenants. We haul out what the last tenant left, reset the yard and wash the exterior so it is ready to show again."),
+                    ("vent", "Inspection repairs", "When an inspection report flags a lint-clogged dryer vent, we clean the full line for a flat $100 in most homes and send before and after photos for the file.")])
+    main = page_head(trail, "Listing prep and rental turnovers, <em>one call</em>",
+        "For real estate agents, property managers and landlords across the Treasure Valley. We haul out what was left behind, reset the yard, power wash the outside and clear the dryer vent, on one flat quote with photos you can forward to your client.", extra) + f'''
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="sec-head solo">{eyebrow("Who we work with")}<h2>Built around <em>your deadline</em></h2></div>
+    {who}
+  </div>
+</section>
+<section class="sec sec-mist">
+  <div class="wrap two-col">
+    <div class="reveal">
+      {eyebrow("One visit, one number")}
+      <h2>What we handle <em>at a property</em></h2>
+      <div class="panel"><ul>{cover_list}</ul></div>
+      <p>Book one service or all four. Every job is priced by the job, so you get one number for the property before any work starts.</p>
+    </div>
+    <div class="ba-pair reveal">
+      <figure class="ba ba-before">{pic("vent-before", vent["photos"][0][1], sizes="(max-width: 760px) 50vw, 300px")}<figcaption>Before</figcaption></figure>
+      <figure class="ba ba-after">{pic("vent-after", vent["photos"][1][1], sizes="(max-width: 760px) 50vw, 300px")}<figcaption>After</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head solo">{eyebrow("How it works")}<h2>From address to <em>ready to show</em></h2></div>
+    {steps(AGENT_STEPS)}
+  </div>
+</section>
+<section class="sec sec-mist">
+  <div class="wrap faq-grid">
+    <div>{eyebrow("Questions")}<h2>For agents and <em>property managers</em></h2><p>More answers on the <a href="/faq/">full FAQ page</a>.</p></div>
+    {faq_list(AGENT_FAQS)}
+  </div>
+</section>
+''' + cta_band("Have a listing or turnover coming up?", "Send the address and your date. You get one flat quote for the whole property, the same day.", "Request a property quote", q)
+    svc_schema = {"@context": "https://schema.org", "@type": "Service", "name": "Listing preparation and rental turnover services",
+                  "serviceType": "Property preparation", "url": f"{SITE}/for-agents/",
+                  "description": "Junk haul-outs, yard cleanups, power washing and dryer vent cleaning for real estate agents, property managers and landlords, on one flat quote per property.",
+                  "provider": {"@id": SITE + "/#business"}, "audience": {"@type": "BusinessAudience", "name": "Real estate agents and property managers"},
+                  "areaServed": [{"@type": "City", "name": t + ", Idaho"} for t, _, _ in TOWNS]}
+    page("/for-agents/", "Listing Prep & Rental Turnovers in Boise, ID | Dry Creek",
+         "Junk haul-outs, yard cleanups, power washing and dryer vent cleaning for real estate agents and property managers in Eagle, Boise and Meridian. One flat quote.",
+         "", main, [svc_schema, faq_schema(AGENT_FAQS)], [("/", "Home"), ("/for-agents/", "For agents & property managers")])
 
 def legal(path, name, body_file, desc):
     trail = [("/", "Home"), (path, name)]
@@ -692,7 +771,7 @@ def redirect(path, to):
 ''')
 
 def sitemap():
-    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/about/", "/service-area/", "/reviews/", "/faq/", "/contact/", "/privacy/", "/terms/"]
+    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/about/", "/service-area/", "/reviews/", "/faq/", "/for-agents/", "/contact/", "/privacy/", "/terms/"]
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
@@ -700,7 +779,7 @@ if __name__ == "__main__":
     B = os.path.join(ROOT, "_build")
     home(); services_index()
     for s in SERVICES: service_page(s)
-    about(); service_area(); reviews(); faq(); contact()
+    about(); service_area(); reviews(); faq(); agents(); contact()
     legal("/privacy/", "Privacy Policy", os.path.join(B, "privacy_body.html"), "How Dry Creek Services in Eagle, Idaho collects, uses and protects the contact details you share when you request a home services quote.")
     legal("/terms/", "Terms of Service", os.path.join(B, "terms_body.html"), "Terms for quotes, pricing, the satisfaction guarantee and each home service provided by Dry Creek Services in Eagle and the Treasure Valley, Idaho.")
     notfound()
