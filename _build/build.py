@@ -12,6 +12,7 @@ TEL2 = "tel:+12158593267"
 GOOGLE = "https://www.google.com/search?kgmid=/g/11zbmskjv6"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61597583192053"
 FORM = "https://formspree.io/f/mrejgagq"
+MAPS = "https://www.google.com/maps?q=Dry+Creek+Services+LLC,+Eagle,+ID"
 REVIEW = "https://g.page/r/CRPlzcYvb6BmEBM/review"  # Google review form; /review/ redirects here
 RATING, RCOUNT = "5.0", 9
 YEAR = 2026
@@ -158,6 +159,9 @@ def business():
      "address": {"@type": "PostalAddress", "addressLocality": "Eagle", "addressRegion": "ID", "addressCountry": "US"},
      "areaServed": [{"@type": "City", "name": t + ", Idaho"} for t, _, _ in TOWNS],
      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "07:00", "closes": "18:00"}],
+     "hasMap": MAPS, "geo": {"@type": "GeoCoordinates", "latitude": 43.6955, "longitude": -116.3541},
+     "contactPoint": [{"@type": "ContactPoint", "telephone": "+1-208-985-5394", "contactType": "customer service", "areaServed": "US-ID", "availableLanguage": "English"},
+                      {"@type": "ContactPoint", "telephone": "+1-215-859-3267", "contactType": "customer service", "description": "Second line", "areaServed": "US-ID"}],
      "sameAs": [GOOGLE, FACEBOOK],
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Home services", "itemListElement": [
         dict({"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/{s['slug']}/"}}, **({"price": "100", "priceCurrency": "USD"} if s["slug"] == "dryer-vent-cleaning" else {}))
@@ -208,7 +212,7 @@ def head(title, desc, path, schema, robots="index, follow"):
 <meta name="description" content="{d}">
 {canon}<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#071a3a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{gate_hash}; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io; form-action https://formspree.io; frame-src https://www.google.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{gate_hash}; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; form-action https://formspree.io; frame-src https://www.google.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -462,7 +466,7 @@ def home():
       <p>We travel throughout Ada and Canyon County. If your town is nearby and not listed, call and ask.</p>
       <a class="text-link" href="/service-area/">See the full service area {ic("arrow")}</a>
     </div>
-    <ul class="towns">{"".join(f'<li>{ic("pin")}<b>{t}</b><span>{h or c}</span></li>' for t, h, c in TOWNS)}</ul>
+    <ul class="towns">{"".join(f'<li>{ic("pin")}<b>{tlink(t)}</b><span>{h or c}</span></li>' for t, h, c in TOWNS)}</ul>
   </div>
 </section>
 ''' + cta_band()
@@ -571,6 +575,43 @@ def about():
          "Meet Dry Creek Services, an owner-operated home services company in Eagle, Idaho. Flat pricing, free quotes and a 48-hour guarantee.",
          "/about/", main, trail=trail)
 
+
+def tlink(t):
+    return f'<a href="/{t.lower()}/">{t}</a>' if t.lower() in CITIES else t
+CITIES = {
+ "eagle": ("Eagle", "Home base", "Ada County", "We are based in Eagle, so Eagle jobs get the shortest drive and the most flexible scheduling."),
+ "meridian": ("Meridian", "", "Ada County", "Meridian is a short drive from our Eagle base, and we book Meridian jobs most weeks."),
+ "boise": ("Boise", "", "Ada County", "We travel from Eagle to Boise for single jobs and for bundled visits, with travel included in the quote."),
+}
+def city_page(slug):
+    name, _, county, intro = CITIES[slug]
+    path = f"/{slug}/"
+    trail = [("/", "Home"), ("/service-area/", "Service area"), (path, name)]
+    cards = service_cards()
+    faqs = [(f"Do you serve {name}, Idaho?", f"Yes. {intro} Call {PHONE} or request a quote online."),
+            (f"How much is dryer vent cleaning in {name}?", "Dryer vent cleaning is a flat $100 for most homes, with the full vent line cleaned in under an hour. Unusually long or hard-to-reach runs are quoted before we start."),
+            (f"What other services do you offer in {name}?", "Landscaping and yard work, junk removal and power washing, all priced by the job with a free quote."),
+            ("What are your hours?", "Monday to Saturday, 7 AM to 6 PM.")]
+    main = page_head(trail, f"Dryer vent cleaning and home services in <em>{name}, Idaho</em>",
+        f"{intro} Flat-price dryer vent cleaning, plus landscaping, junk removal and power washing. Free quotes, owner-operated and fully insured.",
+        f'<div class="hero-cta"><a class="btn btn-primary" href="/contact/">Get my free quote {ic("arrow")}</a><a class="btn btn-ghost" href="{TEL}">{ic("phone")} Call {PHONE}</a></div>') + f'''
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="sec-head solo">{eyebrow(f"Serving {name}")}<h2>Four services, one local <em>crew</em></h2></div>
+    {cards}
+  </div>
+</section>
+<section class="sec sec-mist">
+  <div class="wrap faq-grid">
+    <div>{eyebrow("Questions")}<h2>{name} <em>FAQ</em></h2><p>More answers on the <a href="/faq/">full FAQ page</a>.</p></div>
+    {faq_list(faqs)}
+  </div>
+</section>
+''' + cta_band(f"Get a free quote in {name}", "Tell us about the job and we will reply the same day with a flat price.", "Get my free quote")
+    page(path, f"Dryer Vent Cleaning in {name}, ID, Flat $100 | Dry Creek Services",
+         f"Flat $100 dryer vent cleaning in {name}, Idaho, plus landscaping, junk removal and power washing. Owner-operated, free quotes. Call {PHONE}.",
+         "/service-area/", main, [faq_schema(faqs)], trail)
+
 def service_area():
     trail = [("/", "Home"), ("/service-area/", "Service area")]
     main = page_head(trail, "Serving Eagle and the <em>Treasure Valley</em>",
@@ -578,7 +619,7 @@ def service_area():
 <section class="sec sec-tight">
   <div class="wrap two-col">
     <div>
-      <ul class="towns towns-lg">{"".join(f'<li>{ic("pin")}<b>{t}</b><span>{h + " · " if h else ""}{c}</span></li>' for t, h, c in TOWNS)}</ul>
+      <ul class="towns towns-lg">{"".join(f'<li>{ic("pin")}<b>{tlink(t)}</b><span>{h + " · " if h else ""}{c}</span></li>' for t, h, c in TOWNS)}</ul>
       <p class="fine">Also nearby: Kuna, Middleton, Garden City and surrounding communities. Travel is included in every quote.</p>
     </div>
     <div class="map reveal">
@@ -772,7 +813,7 @@ def redirect(path, to):
 ''')
 
 def sitemap():
-    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/about/", "/service-area/", "/reviews/", "/faq/", "/for-agents/", "/contact/", "/privacy/", "/terms/"]
+    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/about/", "/service-area/"] + [f"/{c}/" for c in CITIES] + ["/reviews/", "/faq/", "/for-agents/", "/contact/", "/privacy/", "/terms/"]
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
@@ -780,7 +821,9 @@ if __name__ == "__main__":
     B = os.path.join(ROOT, "_build")
     home(); services_index()
     for s in SERVICES: service_page(s)
-    about(); service_area(); reviews(); faq(); agents(); contact()
+    about(); service_area()
+    for c in CITIES: city_page(c)
+    reviews(); faq(); agents(); contact()
     legal("/privacy/", "Privacy Policy", os.path.join(B, "privacy_body.html"), "How Dry Creek Services in Eagle, Idaho collects, uses and protects the contact details you share when you request a home services quote.")
     legal("/terms/", "Terms of Service", os.path.join(B, "terms_body.html"), "Terms for quotes, pricing, the satisfaction guarantee and each home service provided by Dry Creek Services in Eagle and the Treasure Valley, Idaho.")
     notfound()
