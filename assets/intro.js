@@ -147,7 +147,7 @@
       done = true;
       ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, finish, true); });
       html.classList.remove('intro-pending', 'intro-live');
-      var hero = document.querySelectorAll('.hero-copy > *, .hero-media');
+      var hero = document.querySelectorAll('.hero-copy > *, .hero .trust');
       Array.prototype.forEach.call(hero, function (el, i) {
         el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
           { duration: 700, delay: i * 60, easing: EASE, fill: 'backwards' });
