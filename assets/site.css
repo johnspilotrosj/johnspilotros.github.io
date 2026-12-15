@@ -67,11 +67,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-head::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--amber) 0 30%, var(--blue) 30% 100%); }
 .site-head.scrolled { border-color: var(--line); box-shadow: 0 6px 20px -16px rgba(7, 26, 58, .5); }
 .nav { display: flex; align-items: center; gap: 22px; min-height: 72px; }
-.logo { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; margin-right: auto; }
+.logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; line-height: 1; margin-right: auto; }
+.logo-text { display: flex; flex-direction: column; }
+.logo-mark { width: 48px; height: 40px; flex: none; overflow: visible; }
+.m-ridge { stroke: var(--navy); }
+.m-sun { stroke: var(--amber); }
+.m-creek { stroke: var(--blue); }
 .logo-top { font: 800 23px/1 var(--display); color: var(--navy); letter-spacing: -0.02em; text-transform: uppercase; }
 .logo-sub { font: 700 10.5px/1 var(--body); color: var(--blue); letter-spacing: .42em; text-transform: uppercase; margin-top: 5px; padding-top: 5px; border-top: 2px solid var(--amber); }
 .logo-light .logo-top { color: #fff; }
 .logo-light .logo-sub { color: #8fc1ff; }
+.logo-light .m-ridge { stroke: #fff; }
+.logo-light .m-creek { stroke: #8fc1ff; }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a { display: block; padding: 8px 12px; border-radius: 10px; text-decoration: none; color: var(--navy); font-weight: 600; font-size: 15.5px; position: relative; }
 .nav-links a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
@@ -345,3 +352,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .legal-links { margin-top: 44px; display: flex; gap: 24px; flex-wrap: wrap; }
 .legal-links a { color: var(--blue); font-weight: 600; }
+
+/* homepage logo intro (assets/intro.js): the mark draws, the name builds, then both shrink into the header.
+   The big copy is the header logo times --k; opsz is pinned to the header sizes so the letters scale exactly. */
+html.intro-pending .site-head .logo, html.intro-pending .hero-copy > *, html.intro-pending .hero-media { opacity: 0; }
+html.intro-pending:not(.intro-live) body::after { content: ""; position: fixed; inset: 0; z-index: 1999; background: var(--navy); }
+.dc-intro { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dc-intro-bg { position: absolute; inset: 0; background: radial-gradient(120% 85% at 50% 42%, #0e2c5e 0%, var(--navy) 62%); }
+.dc-intro-logo { position: relative; display: flex; align-items: center; gap: calc(11px * var(--k)); line-height: 1; }
+.dc-intro .logo-mark { width: calc(48px * var(--k)); height: calc(40px * var(--k)); transform-origin: 0 0; }
+.dc-intro-text { display: flex; flex-direction: column; transform-origin: 0 0; }
+.dc-intro-name { font: 800 calc(23px * var(--k))/1 var(--display); letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; color: #fff; font-variation-settings: "opsz" 23; }
+.dc-intro-sub { font: 700 calc(10.5px * var(--k))/1 var(--body); letter-spacing: .42em; text-transform: uppercase; white-space: nowrap; color: #8fc1ff; font-variation-settings: "opsz" 10.5;
+  margin-top: calc(5px * var(--k)); padding-top: calc(7px * var(--k)); background: linear-gradient(var(--amber), var(--amber)) 0 0 / 0% calc(2px * var(--k)) no-repeat; }
+.dc-intro .ch { display: inline-block; opacity: 0; }
+.dc-intro .m-ridge { stroke: #fff; }
+.dc-intro .m-creek { stroke: var(--blue-bright); }
+.dc-intro .m-ridge, .dc-intro .m-creek, .dc-intro-name, .dc-intro-sub { transition: stroke .8s ease, color .8s ease; }
+.dc-intro.dc-landing .m-ridge { stroke: var(--navy); }
+.dc-intro.dc-landing .m-creek { stroke: var(--blue); }
+.dc-intro.dc-landing .dc-intro-name { color: var(--navy); }
+.dc-intro.dc-landing .dc-intro-sub { color: var(--blue); }
+.dc-intro-skip { position: absolute; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom)); text-align: center; font: 600 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .75); opacity: 0; }

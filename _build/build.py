@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Dry Creek Services static site. Run from repo root: python3 _build/build.py
 Folders starting with _ are ignored by GitHub Pages (Jekyll), so this script is not published."""
-import json, os, html
+import base64, hashlib, json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://drycreekservices.xyz"
@@ -163,11 +163,31 @@ def faq_schema(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
+# ---------------------------------------------------------------- logo
+# The mark: foothills, sun and creek. Stroke-drawn so the homepage intro can draw it line by line.
+MARK = ('<svg class="logo-mark" viewBox="0 0 48 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+        '<path class="m-ridge" d="M3 26 14 14l6 5 8-9 17 16"/>'
+        '<path class="m-sun" d="M32.5 9a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0"/>'
+        '<path class="m-creek" d="M5 31.5q5-3.5 10 0t10 0 10 0 10 0"/>'
+        '<path class="m-creek" d="M11 36.5q4.5-3 9 0t9 0 9 0"/></svg>')
+def logo(cls="logo"):
+    return (f'<a class="{cls}" href="/" aria-label="Dry Creek Services home">{MARK}'
+            '<span class="logo-text"><span class="logo-top">Dry Creek</span><span class="logo-sub">Services</span></span></a>')
+
+# Homepage intro: the gate decides before first paint whether the intro plays. It is inlined,
+# and the CSP allows it by hash (the CSP allows no other inline script).
+GATE = open(os.path.join(ROOT, "_build", "intro-gate.js"), encoding="utf-8").read()
+GATE = GATE[GATE.index("*/") + 2:].strip()
+GATE_HASH = "'sha256-" + base64.b64encode(hashlib.sha256(GATE.encode()).digest()).decode() + "'"
+
 # ---------------------------------------------------------------- layout
 def head(title, desc, path, schema, robots="index, follow"):
     url = SITE + path
     ld = json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     t, d = html.escape(title), html.escape(desc)
+    intro = path == "/"
+    gate_hash = " " + GATE_HASH if intro else ""
+    intro_tags = f'<script>{GATE}</script>\n<script src="/assets/intro.js?v=1" defer></script>\n' if intro else ""
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -178,7 +198,7 @@ def head(title, desc, path, schema, robots="index, follow"):
 <link rel="canonical" href="{url}">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#071a3a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io; form-action https://formspree.io; frame-src https://www.google.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{gate_hash}; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io; form-action https://formspree.io; frame-src https://www.google.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -199,8 +219,8 @@ def head(title, desc, path, schema, robots="index, follow"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
-<script type="application/ld+json">{ld}</script>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+{intro_tags}<script type="application/ld+json">{ld}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -212,7 +232,7 @@ def header(active):
     svc = "".join(f'<a href="/{s["slug"]}/">{ic(s["icon"])}{s["name"]}</a>' for s in SERVICES)
     return f'''<header class="site-head">
   <div class="wrap nav">
-    <a class="logo" href="/" aria-label="Dry Creek Services home"><span class="logo-top">Dry Creek</span><span class="logo-sub">Services</span></a>
+    {logo()}
     <nav aria-label="Main"><ul class="nav-links">{links}</ul></nav>
     <a class="nav-phone" href="{TEL}">{ic("phone")}<span>{PHONE}</span></a>
     <a class="btn btn-primary btn-sm nav-cta" href="/contact/">Free quote</a>
@@ -236,7 +256,7 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="logo logo-light" href="/" aria-label="Dry Creek Services home"><span class="logo-top">Dry Creek</span><span class="logo-sub">Services</span></a>
+        {logo("logo logo-light")}
         <p>Owner-operated home services based in Eagle, Idaho. Flat pricing, free quotes and a 48-hour satisfaction guarantee.</p>
         <a class="foot-rating" href="{GOOGLE}" target="_blank" rel="noopener">{stars("Rated 5.0 out of 5 on Google")}<span>{RATING} on Google · {RCOUNT} reviews</span></a>
       </div>
