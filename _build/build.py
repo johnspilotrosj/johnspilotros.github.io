@@ -10,6 +10,7 @@ TEL = "tel:+12089855394"
 PHONE2 = "(215) 859-3267"
 TEL2 = "tel:+12158593267"
 GOOGLE = "https://www.google.com/search?kgmid=/g/11zbmskjv6"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597583192053"
 FORM = "https://formspree.io/f/mrejgagq"
 REVIEW = "https://g.page/r/CRPlzcYvb6BmEBM/review"  # Google review form; /review/ redirects here
 RATING, RCOUNT = "5.0", 9
@@ -157,7 +158,7 @@ def business():
      "address": {"@type": "PostalAddress", "addressLocality": "Eagle", "addressRegion": "ID", "addressCountry": "US"},
      "areaServed": [{"@type": "City", "name": t + ", Idaho"} for t, _, _ in TOWNS],
      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "07:00", "closes": "18:00"}],
-     "sameAs": [GOOGLE],
+     "sameAs": [GOOGLE, FACEBOOK],
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Home services", "itemListElement": [
         dict({"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/{s['slug']}/"}}, **({"price": "100", "priceCurrency": "USD"} if s["slug"] == "dryer-vent-cleaning" else {}))
         for s in SERVICES]}}
@@ -270,7 +271,7 @@ def footer():
       </div>
       <div><h2>Services</h2><ul>{svc}<li><a href="/services/">Compare all services</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="/about/">About us</a></li><li><a href="/service-area/">Service area</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/for-agents/">For agents &amp; property managers</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
-      <div><h2>Contact</h2><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="{TEL2}">{PHONE2}</a></li><li>Mon–Sat, 7 AM – 6 PM</li><li><a href="/contact/">Request a quote</a></li></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="{TEL2}">{PHONE2}</a></li><li>Mon–Sat, 7 AM – 6 PM</li><li><a href="/contact/">Request a quote</a></li><li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <div class="foot-base"><span>© {YEAR} Dry Creek Services LLC · Eagle, Idaho</span><span>Eagle · Boise · Meridian · Star · Nampa · Caldwell</span></div>
   </div>
