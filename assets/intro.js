@@ -18,7 +18,7 @@
   }
 
   var EASE = 'cubic-bezier(.22,1,.36,1)';
-  var FLY = 'cubic-bezier(.65,0,.35,1)';
+  var MIN = 'cubic-bezier(.45,.05,.12,1)'; // soft start, long gentle settle
 
   function start() {
     try { run(); } catch (err) { html.classList.remove('intro-pending'); }
@@ -116,42 +116,57 @@
       clock.finished.then(fly, function () {});
     });
 
-    // 3. Shrink each piece into the real header logo (FLIP) while the backdrop fades.
+    // 3. Minimize: the whole logo shrinks into its place in the header as one piece,
+    //    along a gentle arc (it lifts first, then glides left and settles), while the
+    //    dark screen fades away. The big logo is the header logo times k, so one
+    //    translate + scale lands every part of it exactly.
     function fly() {
       if (done) return;
       // Swap the letter spans for plain text so kerning matches the header exactly.
       name.textContent = 'Dry Creek';
       sub.textContent = 'Services';
       ov.classList.add('dc-landing'); // colors shift from the dark screen to the header's
-      var pairs = [[mark, realMark], [text, realText]];
-      var last = null;
-      pairs.forEach(function (p) {
-        var from = p[0].getBoundingClientRect(), to = p[1].getBoundingClientRect();
-        if (!to.width) {
-          push(p[0].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }));
-          return;
-        }
-        var s = to.width / from.width;
-        last = push(p[0].animate([{ transform: 'none' },
-          { transform: 'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + s + ')' }],
-          { duration: 900, easing: FLY, fill: 'forwards' }));
-      });
-      push(bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 200, easing: 'ease-out', fill: 'forwards' }));
+      var logoEl = q('.dc-intro-logo');
+      var from = logoEl.getBoundingClientRect(), to = real.getBoundingClientRect();
       skip.remove();
-      if (last) last.onfinish = finish; else finish();
+      if (!to.width) { finish(); return; }
+      var s = to.width / from.width;
+      var dx = to.left - from.left, dy = to.top - from.top;
+      var cx = dx * 0.22, cy = dy * 0.92;   // curve control point: rise first, then tuck in
+      var frames = [], N = 48;
+      for (var i = 0; i <= N; i++) {
+        var t = i / N, u = 1 - t;
+        var x = 2 * u * t * cx + t * t * dx, y = 2 * u * t * cy + t * t * dy;
+        var sc = 1 + (s - 1) * (1 - Math.pow(u, 1.8)); // shrinks slightly ahead of the travel
+        frames.push({ offset: t, transform: 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sc.toFixed(5) + ')' });
+      }
+      logoEl.style.transformOrigin = '0 0';
+      var move = push(logoEl.animate(frames, { duration: 1150, easing: MIN, fill: 'forwards' }));
+      push(bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 800, delay: 180, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }));
+      push(ov.animate([], { duration: 600 })).onfinish = showHero; // hero rises in while the logo settles
+      move.onfinish = finish;
     }
 
-    // 4. Hand back: show the real logo and fade the hero in.
-    function finish() {
-      if (done) return;
-      done = true;
-      ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, finish, true); });
-      html.classList.remove('intro-pending', 'intro-live');
+    // The hero fades up, piece by piece. Runs once: midway through the minimize, or on skip.
+    var heroShown = false;
+    function showHero() {
+      if (heroShown) return;
+      heroShown = true;
+      html.classList.add('intro-hero');
       var hero = document.querySelectorAll('.hero-copy > *, .hero .trust');
       Array.prototype.forEach.call(hero, function (el, i) {
         el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
           { duration: 700, delay: i * 60, easing: EASE, fill: 'backwards' });
       });
+    }
+
+    // 4. Hand back: show the real logo in place of the copy.
+    function finish() {
+      if (done) return;
+      done = true;
+      ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, finish, true); });
+      showHero();
+      html.classList.remove('intro-pending', 'intro-live', 'intro-hero');
       var fade = ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
       fade.onfinish = function () { anims.forEach(function (a) { a.cancel(); }); ov.remove(); };
     }

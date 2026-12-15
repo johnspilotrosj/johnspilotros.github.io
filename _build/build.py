@@ -187,7 +187,7 @@ def head(title, desc, path, schema, robots="index, follow"):
     t, d = html.escape(title), html.escape(desc)
     intro = path == "/"
     gate_hash = " " + GATE_HASH if intro else ""
-    intro_tags = f'<script>{GATE}</script>\n<script src="/assets/intro.js?v=2" defer></script>\n' if intro else ""
+    intro_tags = f'<script>{GATE}</script>\n<script src="/assets/intro.js?v=3" defer></script>\n' if intro else ""
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -219,7 +219,7 @@ def head(title, desc, path, schema, robots="index, follow"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 {intro_tags}<script type="application/ld+json">{ld}</script>
 </head>
 <body>
