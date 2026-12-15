@@ -199,7 +199,7 @@ def head(title, desc, path, schema, robots="index, follow"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -342,8 +342,8 @@ def page(path, title, desc, active, main, extra_schema=(), trail=None, robots="i
 # ---------------------------------------------------------------- pages
 def home():
     vent = SERVICES[0]
-    main = f'''<section class="hero">
-  <div class="wrap hero-grid">
+    main = f'''<section class="hero hero-solo">
+  <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">Eagle, Idaho · Owner-operated · Fully insured</p>
       <h1>Dryer vent cleaning &amp; home services in <em>Eagle, Idaho</em></h1>
@@ -353,11 +353,6 @@ def home():
         <a class="btn btn-ghost" href="{TEL}">{ic("phone")} Call {PHONE}</a>
       </div>
       <a class="hero-rating" href="/reviews/">{stars("Rated 5.0 out of 5")}<span><b>{RATING}</b> from {RCOUNT} Google reviews</span></a>
-    </div>
-    <div class="hero-media">
-      <figure class="ba ba-before">{pic("vent-before", vent["photos"][0][1], sizes="(max-width: 760px) 50vw, 300px", eager=True)}<figcaption>Before</figcaption></figure>
-      <figure class="ba ba-after">{pic("vent-after", vent["photos"][1][1], sizes="(max-width: 760px) 50vw, 300px", eager=True)}<figcaption>After</figcaption></figure>
-      <p class="hero-media-note">A real dryer vent we cleaned in the Treasure Valley.</p>
     </div>
   </div>
   <div class="wrap">
@@ -374,6 +369,21 @@ def home():
       <p>One call covers the jobs most Treasure Valley homeowners keep putting off. Every service comes with a firm price before we start and our own equipment on the truck.</p>
     </div>
     {service_cards()}
+  </div>
+</section>
+
+<section class="sec sec-mist">
+  <div class="wrap two-col">
+    <div class="reveal">
+      {eyebrow("Real results")}
+      <h2>The same vent, <em>before and after</em></h2>
+      <p>This is a real dryer vent we cleaned in the Treasure Valley. The first photo shows the exterior hood packed with lint. The second shows the same vent once the full line was brushed and cleared.</p>
+      <a class="text-link" href="/dryer-vent-cleaning/">How dryer vent cleaning works {ic("arrow")}</a>
+    </div>
+    <div class="ba-pair reveal">
+      <figure class="ba ba-before">{pic("vent-before", vent["photos"][0][1], sizes="(max-width: 760px) 50vw, 300px")}<figcaption>Before</figcaption></figure>
+      <figure class="ba ba-after">{pic("vent-after", vent["photos"][1][1], sizes="(max-width: 760px) 50vw, 300px")}<figcaption>After</figcaption></figure>
+    </div>
   </div>
 </section>
 
